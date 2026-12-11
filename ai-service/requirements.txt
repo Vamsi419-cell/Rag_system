@@ -1,0 +1,21 @@
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
+pydantic==2.11.7
+python-dotenv==1.1.1
+
+qdrant-client==1.20.0
+
+transformers==4.56.0
+langchain-text-splitters
+
+pymupdf4llm>=0.0.27,<3
+minio
+redis
+httpx
+openai
+
+# Optional RAG tracing (disabled unless LANGFUSE_ENABLED=true and keys are set).
+langfuse>=4.0,<5.0
+
+# Optional LLM-judge evaluation dependency.
+langchain-groq>=0.1.3,<0.2.0

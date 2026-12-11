@@ -1,0 +1,537 @@
+{
+    "metadata": {
+        "source_document": "MVTec AD \u2014 A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection",
+        "total_questions": 40,
+        "question_types": {
+            "factual": "Direct fact lookup from a single location in the document",
+            "multi_context": "Requires combining info from multiple sections",
+            "reasoning": "Requires inference or comparison based on document content",
+            "unanswerable": "Cannot be answered from the document \u2014 tests faithfulness"
+        },
+        "created": "2026-09-23"
+    },
+    "questions": [
+        {
+            "id": "q01",
+            "type": "factual",
+            "question": "How many high-resolution color images does the MVTec AD dataset contain in total?",
+            "ground_truth_answer": "The MVTec AD dataset contains 5354 high-resolution color images.",
+            "relevant_pages": [
+                1
+            ],
+            "relevant_chunk_ids": [
+                0,
+                2,
+                1
+            ]
+        },
+        {
+            "id": "q02",
+            "type": "factual",
+            "question": "How many different types of defects are present in the MVTec AD dataset?",
+            "ground_truth_answer": "The dataset contains over 70 different types of defects, specifically 73 different defect types.",
+            "relevant_pages": [
+                1,
+                4
+            ],
+            "relevant_chunk_ids": [
+                0,
+                14,
+                13
+            ]
+        },
+        {
+            "id": "q03",
+            "type": "factual",
+            "question": "What are the five texture categories in the MVTec AD dataset?",
+            "ground_truth_answer": "The five texture categories are carpet, grid, leather, tile, and wood.",
+            "relevant_pages": [
+                4
+            ],
+            "relevant_chunk_ids": [
+                14,
+                13,
+                10
+            ]
+        },
+        {
+            "id": "q04",
+            "type": "factual",
+            "question": "How many training images are in the MVTec AD dataset?",
+            "ground_truth_answer": "There are 3629 images for training and validation.",
+            "relevant_pages": [
+                4
+            ],
+            "relevant_chunk_ids": [
+                13,
+                12,
+                10
+            ]
+        },
+        {
+            "id": "q05",
+            "type": "factual",
+            "question": "How many test images are in the MVTec AD dataset?",
+            "ground_truth_answer": "There are 1725 images for testing (467 good + 1258 defective).",
+            "relevant_pages": [
+                4
+            ],
+            "relevant_chunk_ids": [
+                10,
+                13,
+                12
+            ]
+        },
+        {
+            "id": "q06",
+            "type": "factual",
+            "question": "What resolution sensor was used to acquire the images in the MVTec AD dataset?",
+            "ground_truth_answer": "All images were acquired using a 2048 \u00d7 2048 pixel high-resolution industrial RGB sensor.",
+            "relevant_pages": [
+                5
+            ],
+            "relevant_chunk_ids": [
+                15
+            ]
+        },
+        {
+            "id": "q07",
+            "type": "factual",
+            "question": "What are the image resolution ranges in the MVTec AD dataset?",
+            "ground_truth_answer": "All image resolutions are in the range between 700 \u00d7 700 and 1024 \u00d7 1024 pixels.",
+            "relevant_pages": [
+                5
+            ],
+            "relevant_chunk_ids": [
+                15,
+                19,
+                18
+            ]
+        },
+        {
+            "id": "q08",
+            "type": "factual",
+            "question": "Which object categories in MVTec AD are provided as gray-scale images only?",
+            "ground_truth_answer": "Three object categories are provided solely as single-channel (gray-scale) images: grid, screw, and zipper.",
+            "relevant_pages": [
+                5
+            ],
+            "relevant_chunk_ids": [
+                15,
+                19
+            ]
+        },
+        {
+            "id": "q09",
+            "type": "factual",
+            "question": "How many manually annotated ground truth regions does the MVTec AD dataset contain?",
+            "ground_truth_answer": "The dataset contains almost 1900 (specifically 1888) manually annotated regions.",
+            "relevant_pages": [
+                1,
+                4,
+                5
+            ],
+            "relevant_chunk_ids": [
+                15,
+                10,
+                2
+            ]
+        },
+        {
+            "id": "q10",
+            "type": "factual",
+            "question": "What is AnoGAN and how does it work for anomaly detection?",
+            "ground_truth_answer": "AnoGAN is a method proposed by Schlegl et al. that models the manifold of training data using a generative adversarial network (GAN) trained solely on defect-free images. The generator produces realistic images that fool a discriminator. For anomaly detection, it searches for a latent sample that reproduces a given input image. An anomaly segmentation is obtained by per-pixel comparison of the reconstructed image with the original input.",
+            "relevant_pages": [
+                3,
+                5
+            ],
+            "relevant_chunk_ids": [
+                8,
+                9,
+                16
+            ]
+        },
+        {
+            "id": "q11",
+            "type": "factual",
+            "question": "What latent space dimension is used for AnoGAN?",
+            "ground_truth_answer": "The GAN's latent space dimension is fixed to 64.",
+            "relevant_pages": [
+                5
+            ],
+            "relevant_chunk_ids": [
+                16,
+                17,
+                18
+            ]
+        },
+        {
+            "id": "q12",
+            "type": "factual",
+            "question": "What is the latent space dimension used for the L2 and SSIM autoencoders?",
+            "ground_truth_answer": "The latent space dimension is chosen to be 100.",
+            "relevant_pages": [
+                5
+            ],
+            "relevant_chunk_ids": [
+                18,
+                17,
+                16
+            ]
+        },
+        {
+            "id": "q13",
+            "type": "factual",
+            "question": "What pre-trained network does the CNN Feature Dictionary method use?",
+            "ground_truth_answer": "The CNN Feature Dictionary extracts features from the 512-dimensional avgpool layer of a ResNet-18 pretrained on ImageNet.",
+            "relevant_pages": [
+                5
+            ],
+            "relevant_chunk_ids": [
+                18,
+                19
+            ]
+        },
+        {
+            "id": "q14",
+            "type": "factual",
+            "question": "How many cluster centers are used in the CNN Feature Dictionary method?",
+            "ground_truth_answer": "Ten cluster centers are used for K-means, which agrees with the findings of Napoletano et al.",
+            "relevant_pages": [
+                5
+            ],
+            "relevant_chunk_ids": [
+                19,
+                18,
+                17
+            ]
+        },
+        {
+            "id": "q15",
+            "type": "factual",
+            "question": "What is the NanoTWICE dataset?",
+            "ground_truth_answer": "NanoTWICE is a dataset of 45 gray-scale images showing a nanofibrous material acquired by a scanning electron microscope. Five defect-free images can be used for training, and the remaining 40 images contain anomalous regions in the form of specks of dust or flattened areas.",
+            "relevant_pages": [
+                3
+            ],
+            "relevant_chunk_ids": [
+                7,
+                9
+            ]
+        },
+        {
+            "id": "q16",
+            "type": "factual",
+            "question": "How many training images are augmented to for each category in the deep learning methods?",
+            "ground_truth_answer": "Each category is augmented to create 10000 training patches.",
+            "relevant_pages": [
+                6
+            ],
+            "relevant_chunk_ids": [
+                24,
+                23,
+                22
+            ]
+        },
+        {
+            "id": "q17",
+            "type": "factual",
+            "question": "What evaluation metric is used for pixel-level segmentation performance that is independent of threshold?",
+            "ground_truth_answer": "The area under the receiver operating characteristic curve (ROC AUC) is used as a performance measure independent of the determined threshold.",
+            "relevant_pages": [
+                6
+            ],
+            "relevant_chunk_ids": [
+                25,
+                24
+            ]
+        },
+        {
+            "id": "q18",
+            "type": "factual",
+            "question": "Which category has the most training images in the MVTec AD dataset?",
+            "ground_truth_answer": "Hazelnut has the most training images with 391.",
+            "relevant_pages": [
+                4
+            ],
+            "relevant_chunk_ids": [
+                10,
+                14,
+                13
+            ]
+        },
+        {
+            "id": "q19",
+            "type": "factual",
+            "question": "Which category has the fewest training images in the MVTec AD dataset?",
+            "ground_truth_answer": "Toothbrush has the fewest training images with only 60.",
+            "relevant_pages": [
+                4
+            ],
+            "relevant_chunk_ids": [
+                10,
+                13,
+                14
+            ]
+        },
+        {
+            "id": "q20",
+            "type": "factual",
+            "question": "How many defect types does the pill category have?",
+            "ground_truth_answer": "The pill category has 7 defect types (defect groups).",
+            "relevant_pages": [
+                4
+            ],
+            "relevant_chunk_ids": [
+                14,
+                10,
+                13
+            ]
+        },
+        {
+            "id": "q21",
+            "type": "multi_context",
+            "question": "What types of lenses were used for image acquisition and what were their magnification factors?",
+            "ground_truth_answer": "Two bilateral telecentric lenses were used with magnification factors of 1:5 and 1:1, respectively.",
+            "relevant_pages": [
+                5
+            ],
+            "relevant_chunk_ids": [
+                15
+            ]
+        },
+        {
+            "id": "q22",
+            "type": "multi_context",
+            "question": "Compare the performance of autoencoders versus the CNN Feature Dictionary on texture categories.",
+            "ground_truth_answer": "Looking at the five texture categories as a whole, none of the evaluated methods emerges as a clear winner. Considering only the ROC AUC, the CNN Feature Dictionary manages to perform the most consistently across textures. The autoencoders perform well on some textures but poorly on others, particularly failing on high-frequency textures like tile.",
+            "relevant_pages": [
+                6,
+                7,
+                8
+            ],
+            "relevant_chunk_ids": [
+                29,
+                28,
+                31
+            ]
+        },
+        {
+            "id": "q23",
+            "type": "multi_context",
+            "question": "Which methods perform best on object categories and why?",
+            "ground_truth_answer": "For the ten object categories, the autoencoder architectures (L2 and SSIM) achieve the best results. The L2 autoencoder achieves better per-region overlap values, indicating that the estimation of the anomaly threshold may have worked better for this method.",
+            "relevant_pages": [
+                7
+            ],
+            "relevant_chunk_ids": [
+                29
+            ]
+        },
+        {
+            "id": "q24",
+            "type": "multi_context",
+            "question": "Why does AnoGAN struggle with certain object categories?",
+            "ground_truth_answer": "AnoGAN struggles due to GAN training resulting in mode collapse, where the generator completely fails to reproduce a given test image since all latent samples generate more or less the same image. As a consequence, AnoGAN has great difficulties with object categories where objects appear in various shapes or orientations. It performs better for categories with less variation, such as bottle and pill.",
+            "relevant_pages": [
+                8
+            ],
+            "relevant_chunk_ids": [
+                30,
+                32
+            ]
+        },
+        {
+            "id": "q25",
+            "type": "multi_context",
+            "question": "What are the differences between the DAGM dataset and the MVTec AD dataset?",
+            "ground_truth_answer": "The DAGM dataset (proposed during a 2007 workshop by Wieler and Hahn) provides ten classes of artificially generated gray-scale textures with defects weakly annotated as ellipses, with 1000 defect-free patches for training and 150 defective patches for testing per class. However, its annotations are quite coarse, the variance in appearance between textures is low since they were generated by similar texture models, and artificially generated datasets are only an approximation to the real world. In contrast, MVTec AD provides real-world images with 15 categories (both textures and objects), pixel-precise ground truth labels, and 73 different defect types.",
+            "relevant_pages": [
+                3,
+                4
+            ],
+            "relevant_chunk_ids": [
+                7,
+                8,
+                13
+            ]
+        },
+        {
+            "id": "q26",
+            "type": "reasoning",
+            "question": "Why is unsupervised anomaly detection particularly important for industrial inspection?",
+            "ground_truth_answer": "Unsupervised methods are important because: (1) it is often unknown beforehand what types of defects might occur during manufacturing, (2) industrial processes are optimized to produce a minimum amount of defective samples so only very limited defective images are available, and (3) in contrast, a vast amount of defect-free samples can be used for training. This makes supervised approaches impractical.",
+            "relevant_pages": [
+                2
+            ],
+            "relevant_chunk_ids": [
+                4,
+                3
+            ]
+        },
+        {
+            "id": "q27",
+            "type": "reasoning",
+            "question": "Why is the variation model's performance poor on certain objects like capsule and metal nut?",
+            "ground_truth_answer": "The variation model yields bad results for metal nut and capsule because these objects contain certain random variations on their surfaces, which prevents the variation model from learning reasonable mean and variance values for most image pixels. For example, since the imprint on the capsule can appear at various locations, it will always be misclassified as a defect.",
+            "relevant_pages": [
+                8
+            ],
+            "relevant_chunk_ids": [
+                32,
+                31
+            ]
+        },
+        {
+            "id": "q28",
+            "type": "reasoning",
+            "question": "Why might a high ROC AUC not always correspond to good segmentation performance?",
+            "ground_truth_answer": "A high ROC AUC does not necessarily coincide with a high per-region overlap of the segmentation for the estimated threshold. The ROC AUC shows that the anomaly maps successfully represent anomalies in the images but the segmentation can still fail due to bad estimation of the threshold. This highlights the difficulty in finding a good threshold based solely on anomaly-free images.",
+            "relevant_pages": [
+                7
+            ],
+            "relevant_chunk_ids": [
+                29
+            ]
+        },
+        {
+            "id": "q29",
+            "type": "reasoning",
+            "question": "What makes existing classification datasets like MNIST and CIFAR10 unsuitable for evaluating anomaly detection?",
+            "ground_truth_answer": "When using classification datasets for anomaly detection evaluation, the anomalous samples (re-labeled outlier classes) differ significantly from the training distribution. Therefore, it is unclear how a method would generalize to data where anomalies manifest as less significant, subtle differences from the training data manifold. The decision is also based on entire images rather than finding specific anomalous parts within images.",
+            "relevant_pages": [
+                2,
+                3
+            ],
+            "relevant_chunk_ids": [
+                6,
+                4,
+                3
+            ]
+        },
+        {
+            "id": "q30",
+            "type": "reasoning",
+            "question": "Why does the CNN Feature Dictionary perform poorly on objects compared to textures?",
+            "ground_truth_answer": "The CNN Feature Dictionary was proposed for detecting anomalous regions in textured surfaces. Since it does not incorporate additional information about the spatial location of the extracted features, its performance degenerates when evaluated on objects, where spatial context is important.",
+            "relevant_pages": [
+                8
+            ],
+            "relevant_chunk_ids": [
+                31,
+                32
+            ]
+        },
+        {
+            "id": "q31",
+            "type": "reasoning",
+            "question": "Why is the SSIM autoencoder evaluated on gray-scale images even when color images are available?",
+            "ground_truth_answer": "SSIM (Structural Similarity Index) does not operate on color images. Therefore, for the training and evaluation of the SSIM autoencoder, the images are converted to gray-scale.",
+            "relevant_pages": [
+                5
+            ],
+            "relevant_chunk_ids": [
+                18,
+                17,
+                19
+            ]
+        },
+        {
+            "id": "q32",
+            "type": "multi_context",
+            "question": "How does the threshold estimation procedure work for the evaluated methods?",
+            "ground_truth_answer": "For every category, a minimum defect area is defined that a connected component in the thresholded anomaly map must have to be classified as defective. Then, the anomaly maps of anomaly-free validation images are successively segmented with increasing thresholds. This procedure is stopped when the area of the largest anomalous region on the validation set is just below the user-defined area, and that threshold is used for further evaluation.",
+            "relevant_pages": [
+                6
+            ],
+            "relevant_chunk_ids": [
+                24,
+                25,
+                22
+            ]
+        },
+        {
+            "id": "q33",
+            "type": "factual",
+            "question": "What SSIM window size was found to work well in the autoencoder experiments?",
+            "ground_truth_answer": "An SSIM window size of 11 \u00d7 11 pixels was found to work well.",
+            "relevant_pages": [
+                5
+            ],
+            "relevant_chunk_ids": [
+                17,
+                18,
+                15
+            ]
+        },
+        {
+            "id": "q34",
+            "type": "factual",
+            "question": "How many defect regions does the toothbrush category have?",
+            "ground_truth_answer": "The toothbrush category has 66 defect regions.",
+            "relevant_pages": [
+                4
+            ],
+            "relevant_chunk_ids": [
+                10,
+                14,
+                13
+            ]
+        },
+        {
+            "id": "q35",
+            "type": "factual",
+            "question": "What stride is used for patchwise evaluation in AnoGAN for textures?",
+            "ground_truth_answer": "A horizontal and vertical stride of 128 pixels is used for patchwise evaluation in AnoGAN.",
+            "relevant_pages": [
+                5
+            ],
+            "relevant_chunk_ids": [
+                17,
+                18,
+                16
+            ]
+        },
+        {
+            "id": "q36",
+            "type": "unanswerable",
+            "question": "What is the training time required for each method on the MVTec AD dataset?",
+            "ground_truth_answer": "I don't know based on the provided context. The paper does not provide specific training times for the evaluated methods.",
+            "relevant_pages": [],
+            "relevant_chunk_ids": []
+        },
+        {
+            "id": "q37",
+            "type": "unanswerable",
+            "question": "What GPU hardware was used to train the models in the benchmark?",
+            "ground_truth_answer": "I don't know based on the provided context. The paper does not mention the specific GPU hardware used for training.",
+            "relevant_pages": [],
+            "relevant_chunk_ids": []
+        },
+        {
+            "id": "q38",
+            "type": "unanswerable",
+            "question": "How does the MVTec AD dataset compare to the MVTec AD-2 dataset?",
+            "ground_truth_answer": "I don't know based on the provided context. The paper does not mention an MVTec AD-2 dataset.",
+            "relevant_pages": [],
+            "relevant_chunk_ids": []
+        },
+        {
+            "id": "q39",
+            "type": "unanswerable",
+            "question": "What is the inference speed of the SSIM autoencoder in frames per second?",
+            "ground_truth_answer": "I don't know based on the provided context. The paper does not provide inference speed measurements.",
+            "relevant_pages": [],
+            "relevant_chunk_ids": []
+        },
+        {
+            "id": "q40",
+            "type": "unanswerable",
+            "question": "What learning rate scheduler was used during autoencoder training?",
+            "ground_truth_answer": "I don't know based on the provided context. The paper does not specify learning rate scheduling details for the autoencoders.",
+            "relevant_pages": [],
+            "relevant_chunk_ids": []
+        }
+    ]
+}
